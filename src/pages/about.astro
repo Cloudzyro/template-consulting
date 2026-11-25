@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, about } from "../data/site";
+---
+
+<Base title="About" description={`${site.person}, ${site.role.toLowerCase()}.`}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">About {site.person}</p>
+      <h1>{about.title}</h1>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid">
+      <div class="prose">
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+        <h2>Training and credentials</h2>
+        <ul>{about.credentials.map((c) => <li>{c}</li>)}</ul>
+        <p><a class="btn btn-primary" href={site.bookingUrl}>{site.bookingLabel}</a></p>
+      </div>
+      <aside aria-label="At a glance">
+        <svg class="portrait" viewBox="0 0 320 360" role="img" aria-label={`Portrait placeholder for ${site.person}`}>
+          <rect width="320" height="360" fill="#e7e3d8" />
+          <path d="M0 300 L320 300" stroke="rgba(29,35,33,0.12)" />
+          <circle cx="160" cy="138" r="56" fill="#cfc8b8" />
+          <path d="M60 360 C64 268 112 222 160 222 C208 222 256 268 260 360 Z" fill="#2f3734" />
+          <path d="M148 226 L160 262 L172 226 Z" fill="#b8401a" />
+        </svg>
+        <dl>
+          {about.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="loc">{site.location}</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .portrait {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+  dl {
+    margin: 24px 0 0;
+    display: grid;
+    gap: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px;
+    border-top: 1px solid var(--line-strong);
+  }
+  dt {
+    color: var(--ink-2);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .loc {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin-top: 16px;
+  }
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    aside {
+      max-width: 360px;
+    }
+  }
+</style>

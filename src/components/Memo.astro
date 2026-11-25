@@ -1,0 +1,180 @@
+---
+// The one-page diagnostic memo beside the home headline. Data in src/data/site.ts (home.memo).
+import { home } from "../data/site";
+
+const m = home.memo;
+const W = 440;
+const H = 168;
+const pad = { l: 28, r: 12, t: 12, b: 24 };
+const max = 35;
+const min = 5;
+const x = (i: number) => pad.l + (i * (W - pad.l - pad.r)) / (m.leadTime.length - 1);
+const y = (v: number) => pad.t + ((max - v) * (H - pad.t - pad.b)) / (max - min);
+const points = m.leadTime.map((v, i) => [x(i), y(v)] as const);
+// A smooth line through the points
+const d = points
+  .map(([px, py], i) => {
+    if (i === 0) return `M${px},${py}`;
+    const [qx, qy] = points[i - 1];
+    const cx = (qx + px) / 2;
+    return `C${cx},${qy} ${cx},${py} ${px},${py}`;
+  })
+  .join(" ");
+const grid = [10, 20, 30];
+const last = points[points.length - 1];
+// The dashed marker sits at week 6, halfway between the Wk 4 and Wk 8 points.
+const noteAt = [(points[1][0] + points[2][0]) / 2, (points[1][1] + points[2][1]) / 2] as const;
+---
+
+<figure class="memo" aria-labelledby="memo-title">
+  <div class="memo-head">
+    <p id="memo-title" class="memo-title">{m.title}</p>
+    <p class="memo-client">{m.client}</p>
+  </div>
+
+  <div class="chart">
+    <p class="chart-label">Quoted lead time, {m.unit}</p>
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`Lead time fell from ${m.leadTime[0]} to ${m.leadTime[m.leadTime.length - 1]} ${m.unit} over ${m.weeks[m.weeks.length - 1].replace("Wk ", "")} weeks`}
+    >
+      {
+        grid.map((g) => (
+          <g>
+            <line x1={pad.l} x2={W - pad.r} y1={y(g)} y2={y(g)} stroke="rgba(29,35,33,.08)" />
+            <text x={pad.l - 8} y={y(g) + 4} text-anchor="end" class="axis">
+              {g}
+            </text>
+          </g>
+        ))
+      }
+      {
+        m.weeks.map((w, i) => (
+          <text x={x(i)} y={H - 4} text-anchor={i === 0 ? "start" : i === m.weeks.length - 1 ? "end" : "middle"} class="axis">
+            {w}
+          </text>
+        ))
+      }
+      <path d={`${d} L${last[0]},${H - pad.b} L${pad.l},${H - pad.b} Z`} fill="rgba(184,64,26,.07)"></path>
+      <path d={d} fill="none" stroke="#b8401a" stroke-width="2"></path>
+      <circle cx={points[0][0]} cy={points[0][1]} r="3.5" fill="#fbfaf6" stroke="#1d2321" stroke-width="1.5"></circle>
+      <circle cx={last[0]} cy={last[1]} r="4" fill="#b8401a"></circle>
+      <line x1={noteAt[0]} y1={noteAt[1] - 8} x2={noteAt[0]} y2={pad.t + 4} stroke="#b8401a" stroke-dasharray="2 3"></line>
+    </svg>
+    <p class="note chart-note">{m.note}</p>
+  </div>
+
+  <table class="findings">
+    <caption class="visually-hidden">Before and after</caption>
+    <thead>
+      <tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr>
+    </thead>
+    <tbody>
+      {
+        m.findings.map((f) => (
+          <tr>
+            <th scope="row">{f.label}</th>
+            <td>{f.before}</td>
+            <td class="after">{f.after}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <figcaption>{m.sampleNote}</figcaption>
+</figure>
+
+<style>
+  .memo {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: -1px -1px;
+  }
+  .memo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-strong);
+    margin-bottom: 16px;
+  }
+  .memo-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+  .memo-client {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .chart {
+    background: var(--card);
+    border-radius: 6px;
+  }
+  .chart-label {
+    margin: 0 0 4px;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+  }
+  .axis {
+    font-family: var(--font-body);
+    font-size: 11px;
+    fill: #6b716c;
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-note {
+    margin: 8px 0 0;
+  }
+  .findings {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.875rem;
+    background: var(--card);
+    font-variant-numeric: tabular-nums;
+  }
+  .findings th,
+  .findings td {
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    text-align: right;
+    font-weight: 400;
+  }
+  .findings thead th {
+    border-top: 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    padding-top: 0;
+  }
+  .findings tbody th {
+    text-align: left;
+    color: var(--ink-2);
+  }
+  .findings td {
+    width: 80px;
+    color: var(--muted);
+  }
+  .findings .after {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+</style>

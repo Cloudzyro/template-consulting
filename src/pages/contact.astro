@@ -1,0 +1,81 @@
+---
+import Base from "../layouts/Base.astro";
+import Form from "../components/Form.astro";
+import { site, contact, services } from "../data/site";
+---
+
+<Base title="Contact" description={`Book a call or send a note to ${site.person}.`}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h1>{contact.title}</h1>
+      <p class="lede">{contact.text}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid">
+      <Form subject={`Inquiry for ${site.name}`} button="Send note" success="Thank you. I'll reply within two business days.">
+        <div class="field-row">
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>Company</span><input name="company" autocomplete="organization" /></label>
+          <label class="field">
+            <span>Interested in</span>
+            <select name="interest">
+              {services.map((s) => <option>{s.name}</option>)}
+              <option>Not sure yet</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>What's going on <small>(a few lines is plenty)</small></span><textarea name="message" rows="6" required></textarea></label>
+      </Form>
+      <aside>
+        <h2>Prefer to talk</h2>
+        <p>Pick a time that suits you. Calls are thirty minutes, by phone or video.</p>
+        <a class="btn btn-primary" href={site.bookingUrl}>{site.bookingLabel}</a>
+        <dl>
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Phone</dt><dd><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a></dd></div>
+          <div><dt>Based in</dt><dd>{site.location}</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  aside h2 {
+    font-size: 1.5rem;
+  }
+  aside p {
+    color: var(--ink-2);
+  }
+  dl {
+    margin: 32px 0 0;
+  }
+  dl div {
+    padding-block: 12px;
+    border-top: 1px solid var(--line-strong);
+  }
+  dt {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  dd {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

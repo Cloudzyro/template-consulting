@@ -1,0 +1,382 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Memo from "../components/Memo.astro";
+import { site, home, services, approach, caseStudies } from "../data/site";
+
+const insights = (await getCollection("insights", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const [lead, ...rest] = caseStudies;
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">{home.kicker}</p>
+        <h1>{home.heroTitle}</h1>
+        <p class="lede">{home.heroText}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={site.bookingUrl}>{site.bookingLabel}</a>
+          <a class="btn btn-quiet" href="/work">See the work</a>
+        </div>
+      </div>
+      <Memo />
+    </div>
+  </section>
+
+  <section class="section services">
+    <div class="wrap">
+      <h2>{home.servicesTitle}</h2>
+      <ul class="svc">
+        {
+          services.map((s) => (
+            <li>
+              <h3>
+                <a href={`/services#${s.slug}`}>{s.name}</a>
+              </h3>
+              <p>{s.summary}</p>
+              <p class="meta">
+                {s.length} · {s.price}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section approach-band">
+    <div class="wrap approach">
+      <div>
+        <h2>{home.approachTitle}</h2>
+        <p class="note">The same four steps whether it's two weeks or six months</p>
+      </div>
+      <ol>
+        {
+          approach.map((a, i) => (
+            <li>
+              <span class="step">{i + 1}</span>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="row-head">
+        <h2>{home.workTitle}</h2>
+        <a href="/work">All case studies</a>
+      </div>
+      <div class="work">
+        <a class="work-lead" href={`/work/${lead.slug}`}>
+          <p class="meta">{lead.sector} · {lead.duration}</p>
+          <h3>{lead.title}</h3>
+          <p>{lead.summary}</p>
+          <dl>
+            {
+              lead.results.map((r) => (
+                <div>
+                  <dt>{r.label}</dt>
+                  <dd>{r.figure}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="sample">Sample case study</p>
+        </a>
+        <ul class="work-rest">
+          {
+            rest.map((c) => (
+              <li>
+                <a href={`/work/${c.slug}`}>
+                  <p class="meta">
+                    {c.sector} · {c.duration}
+                  </p>
+                  <h3>{c.title}</h3>
+                  <p>{c.summary}</p>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section insights-band">
+    <div class="wrap">
+      <div class="row-head">
+        <h2>{home.insightsTitle}</h2>
+        <a href="/insights">All insights</a>
+      </div>
+      <ul class="insights">
+        {
+          insights.map((p) => (
+            <li>
+              <a href={`/insights/${p.id}`}>
+                <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+                <h3>{p.data.title}</h3>
+                <p>{p.data.summary}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap cta-inner">
+      <h2>{home.ctaTitle}</h2>
+      <p>{home.ctaText}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={site.bookingUrl}>{site.bookingLabel}</a>
+        <a class="btn btn-quiet" href="/contact">Send a note</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(48px, 7vw, 96px);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .services h2 {
+    margin-bottom: 40px;
+  }
+  .svc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+  }
+  .svc li {
+    padding: 32px 32px 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc li:nth-child(even) {
+    padding: 32px 0 32px 32px;
+    border-left: 1px solid var(--line);
+  }
+  .svc h3 a {
+    text-decoration: none;
+  }
+  .svc p {
+    color: var(--ink-2);
+    max-width: 44ch;
+  }
+  .meta {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .approach-band {
+    background: var(--card);
+    border-block: 1px solid var(--line);
+  }
+  .approach {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 48px;
+  }
+  .approach ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+  .step {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .approach li p {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .row-head h2 {
+    margin: 0;
+  }
+  .work {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .work a {
+    text-decoration: none;
+    display: block;
+  }
+  .work-lead {
+    background: var(--ink);
+    color: #eef0ec;
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 40px);
+    transition: background-color 150ms var(--ease);
+  }
+  .work-lead:hover {
+    background: #262d2a;
+    color: #fff;
+  }
+  .work-lead .meta,
+  .work-lead .sample {
+    color: #a9b0ab;
+  }
+  .work-lead h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin-top: 12px;
+  }
+  .work-lead > p {
+    color: #c9cfca;
+    max-width: 48ch;
+  }
+  .work-lead dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 32px 0 16px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(238, 240, 236, 0.14);
+  }
+  .work-lead div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .work-lead dt {
+    font-size: 0.8125rem;
+    color: #a9b0ab;
+  }
+  .work-lead dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .sample {
+    font-size: 0.75rem;
+    margin: 0;
+  }
+  .work-rest {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    align-content: start;
+  }
+  .work-rest li + li {
+    border-top: 1px solid var(--line);
+  }
+  .work-rest a {
+    padding-block: 24px;
+  }
+  .work-rest li:first-child a {
+    padding-top: 0;
+  }
+  .work-rest h3 {
+    margin-top: 8px;
+  }
+  .work-rest a:hover h3 {
+    color: var(--accent-ink);
+  }
+  .work-rest p {
+    color: var(--ink-2);
+  }
+  .insights-band {
+    border-top: 1px solid var(--line);
+  }
+  .insights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .insights a {
+    display: block;
+    text-decoration: none;
+    padding-top: 16px;
+    border-top: 1px solid var(--ink);
+  }
+  .insights time {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .insights h3 {
+    margin-top: 8px;
+  }
+  .insights a:hover h3 {
+    color: var(--accent-ink);
+  }
+  .insights p {
+    color: var(--ink-2);
+    font-size: 1rem;
+  }
+  .cta {
+    background: var(--raised);
+  }
+  .cta-inner {
+    max-width: 720px;
+  }
+  .cta p {
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+  @media (max-width: 920px) {
+    .hero-grid,
+    .approach,
+    .work {
+      grid-template-columns: 1fr;
+    }
+    .insights {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .svc,
+    .approach ol {
+      grid-template-columns: 1fr;
+    }
+    .svc li,
+    .svc li:nth-child(even) {
+      padding: 24px 0;
+      border-left: 0;
+    }
+    .work-lead dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

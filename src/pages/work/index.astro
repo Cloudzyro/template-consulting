@@ -1,0 +1,103 @@
+---
+import Base from "../../layouts/Base.astro";
+import { caseStudies } from "../../data/site";
+---
+
+<Base title="Work" description="Case studies from Ostrander Advisory: lead time, changeovers and interim operations leadership.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Work</p>
+      <h1>What changed, and how we measured it</h1>
+      <p class="lede">Each engagement starts with numbers agreed up front and ends by checking them. These case studies are samples written for this template.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <ul class="cases">
+        {
+          caseStudies.map((c) => (
+            <li>
+              <a href={`/work/${c.slug}`}>
+                <p class="meta">{c.client} · {c.duration} · {c.year}</p>
+                <h2>{c.title}</h2>
+                <p>{c.summary}</p>
+                <dl>
+                  {c.results.map((r) => (
+                    <div>
+                      <dt>{r.label}</dt>
+                      <dd>{r.figure}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cases a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas: "meta meta" "title results" "text results";
+    column-gap: 48px;
+    padding-block: 40px;
+    border-top: 1px solid var(--line-strong);
+    text-decoration: none;
+  }
+  .meta {
+    grid-area: meta;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  h2 {
+    grid-area: title;
+  }
+  a:hover h2 {
+    color: var(--accent-ink);
+  }
+  a > p:not(.meta) {
+    grid-area: text;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+  dl {
+    grid-area: results;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  dt {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 800px) {
+    .cases a {
+      grid-template-columns: 1fr;
+      grid-template-areas: "meta" "title" "text" "results";
+    }
+  }
+</style>

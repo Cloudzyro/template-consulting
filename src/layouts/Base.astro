@@ -1,0 +1,259 @@
+---
+import "@fontsource-variable/literata";
+import "@fontsource-variable/albert-sans";
+import "../styles/global.css";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: "website" | "article";
+}
+
+const { title, description = site.description, type = "website" } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
+  url: Astro.site?.toString(),
+  founder: { "@type": "Person", name: site.person },
+};
+
+const links = [
+  { href: "/services", label: "Services" },
+  { href: "/work", label: "Work" },
+  { href: "/insights", label: "Insights" },
+  { href: "/about", label: "About" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "");
+const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1" y="1" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M5 16l4-4 3 2 6-7" fill="none" stroke="#b8401a" stroke-width="1.75" stroke-linecap="round"></path>
+          </svg>
+          {site.name}
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              links.map((l) => (
+                <li>
+                  <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <a class="btn btn-quiet btn-sm" href={site.bookingUrl}>{site.bookingLabel}</a>
+        <details class="menu">
+          <summary>Menu</summary>
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <p class="foot-name">{site.name}</p>
+          <p>{site.person}, {site.role.toLowerCase()}.<br />{site.location}.</p>
+        </div>
+        <ul>
+          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a></li>
+          {site.social.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="wrap small">&copy; {year} {site.name}</div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-height: 68px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+  nav {
+    margin-left: auto;
+  }
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  nav a[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 8px;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 0.9375rem;
+  }
+  .menu {
+    display: none;
+    position: relative;
+  }
+  .menu summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    min-width: 200px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    z-index: 10;
+  }
+  .menu a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 48px 32px;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.4fr;
+    gap: 32px;
+  }
+  .foot-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .foot ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .foot a {
+    text-decoration: none;
+  }
+  .small {
+    margin-top: 32px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    nav {
+      display: none;
+    }
+    .bar > .btn-sm {
+      margin-left: auto;
+    }
+    .menu {
+      display: block;
+    }
+    .bar {
+      gap: 12px;
+    }
+    .foot {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 400px) {
+    .bar > .btn-sm {
+      display: none;
+    }
+    .menu {
+      margin-left: auto;
+    }
+  }
+</style>

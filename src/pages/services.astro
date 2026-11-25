@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, services } from "../data/site";
+---
+
+<Base title="Services" description="Operations diagnostics, lead time programs, interim leadership and owner advisory for mid-size manufacturers.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Services</p>
+      <h1>Four ways to work together, each with a fixed scope</h1>
+      <p class="lede">Most clients start with the two-week diagnostic. It's useful on its own, and it tells us both whether a longer engagement is worth it.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap list">
+      {
+        services.map((s, i) => (
+          <article id={s.slug}>
+            <div class="side">
+              <span class="n">{i + 1}</span>
+              <dl>
+                <div><dt>Length</dt><dd>{s.length}</dd></div>
+                <div><dt>Fee</dt><dd>{s.price}</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h2>{s.name}</h2>
+              <p class="summary">{s.summary}</p>
+              <h3>What's included</h3>
+              <ul>{s.includes.map((x) => <li>{x}</li>)}</ul>
+              <p class="note">Good for: {s.goodFor.toLowerCase()}</p>
+            </div>
+          </article>
+        ))
+      }
+      <div class="end">
+        <p>Not sure which fits? A short call usually settles it.</p>
+        <a class="btn btn-primary" href={site.bookingUrl}>{site.bookingLabel}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 40px;
+    padding-block: 40px;
+    border-top: 1px solid var(--line-strong);
+    scroll-margin-top: 24px;
+  }
+  .n {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--accent);
+  }
+  dl {
+    margin: 16px 0 0;
+    display: grid;
+    gap: 12px;
+    font-size: 0.9375rem;
+  }
+  dt {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+  }
+  .summary {
+    font-size: 1.125rem;
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+  h3 {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-top: 24px;
+  }
+  ul {
+    padding-left: 20px;
+    color: var(--ink-2);
+    margin: 0 0 24px;
+  }
+  li {
+    margin-bottom: 6px;
+  }
+  .end {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+  }
+  .end p {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  @media (max-width: 760px) {
+    article {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>

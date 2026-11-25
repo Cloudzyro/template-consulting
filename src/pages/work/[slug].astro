@@ -1,0 +1,218 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site, caseStudies, type CaseStudy } from "../../data/site";
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { study: c } }));
+}
+
+const { study: c } = Astro.props as { study: CaseStudy };
+const others = caseStudies.filter((x) => x.slug !== c.slug);
+---
+
+<Base title={c.title} description={c.summary} type="article">
+  <article>
+    <header class="wrap head">
+      <p class="kicker"><a href="/work">Work</a></p>
+      <h1>{c.title}</h1>
+      <dl class="facts">
+        <div><dt>Client</dt><dd>{c.client}</dd></div>
+        <div><dt>Sector</dt><dd>{c.sector}</dd></div>
+        <div><dt>Length</dt><dd>{c.duration}</dd></div>
+        <div><dt>Year</dt><dd>{c.year}</dd></div>
+      </dl>
+    </header>
+
+    <section class="results">
+      <div class="wrap">
+        <ul>
+          {
+            c.results.map((r) => (
+              <li>
+                <span class="fig">{r.figure}</span>
+                <span class="lab">{r.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="sample">Sample case study and figures, written for this template</p>
+      </div>
+    </section>
+
+    <div class="wrap body">
+      <section>
+        <h2>The situation</h2>
+        {c.situation.map((p) => <p>{p}</p>)}
+      </section>
+      <section>
+        <h2>What we did</h2>
+        <ol class="steps">
+          {
+            c.work.map((w) => (
+              <li>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      {
+        c.quote && (
+          <blockquote>
+            <p>{c.quote.text}</p>
+            <footer>{c.quote.by}</footer>
+          </blockquote>
+        )
+      }
+    </div>
+  </article>
+
+  <section class="section more">
+    <div class="wrap">
+      <h2>More work</h2>
+      <ul>
+        {
+          others.map((o) => (
+            <li>
+              <a href={`/work/${o.slug}`}>{o.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn-primary" href={site.bookingUrl}>{site.bookingLabel}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(48px, 7vw, 88px) 40px;
+  }
+  .kicker a {
+    color: var(--muted);
+  }
+  h1 {
+    max-width: 22ch;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    margin: 32px 0 0;
+  }
+  .facts dt {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .results {
+    background: var(--ink);
+    color: #eef0ec;
+    padding-block: 40px 24px;
+  }
+  .results ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .results li {
+    display: grid;
+    gap: 4px;
+    border-left: 1px solid rgba(238, 240, 236, 0.16);
+    padding-left: 20px;
+  }
+  .fig {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .lab {
+    color: #b9c0bb;
+    font-size: 0.9375rem;
+  }
+  .sample {
+    margin: 24px 0 0;
+    font-size: 0.8125rem;
+    color: #a9b0ab;
+  }
+  .body {
+    max-width: 760px;
+    padding-block: clamp(48px, 7vw, 80px);
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+  .body h2 {
+    color: var(--ink);
+    margin-top: 40px;
+  }
+  .body section:first-child h2 {
+    margin-top: 0;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: s;
+    display: grid;
+    gap: 24px;
+  }
+  .steps li {
+    counter-increment: s;
+    padding-left: 48px;
+    position: relative;
+  }
+  .steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-size: 1.25rem;
+  }
+  .steps h3 {
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .steps p {
+    margin: 0;
+  }
+  blockquote {
+    margin: 48px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  blockquote p {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  blockquote footer {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .more {
+    border-top: 1px solid var(--line);
+  }
+  .more ul {
+    padding-left: 20px;
+    margin-bottom: 32px;
+  }
+  .more li {
+    margin-bottom: 8px;
+  }
+  @media (max-width: 720px) {
+    .results ul {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>

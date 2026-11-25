@@ -1,0 +1,83 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const posts = (await getCollection("insights", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<Base title="Insights" description="Short, practical notes on lead time, scheduling and running a manufacturing floor.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Insights</p>
+      <h1>Notes from the floor</h1>
+      <p class="lede">Short, practical pieces on lead time, scheduling and running a plant. A new one most months.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <ol class="posts">
+        {
+          posts.map((p) => (
+            <li>
+              <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+              <div>
+                <h2><a href={`/insights/${p.id}`}>{p.data.title}</a></h2>
+                <p>{p.data.summary}</p>
+              </div>
+              <span class="len">{p.data.readingMinutes} min read</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 100px;
+    gap: 32px;
+    padding-block: 32px;
+    border-top: 1px solid var(--line-strong);
+  }
+  time,
+  .len {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .len {
+    text-align: right;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  p {
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 56ch;
+  }
+  @media (max-width: 760px) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .len {
+      text-align: left;
+      padding: 0;
+    }
+  }
+</style>
