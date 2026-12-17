@@ -38,7 +38,7 @@ pnpm preview   # serve the build
 - **Booking:** set `bookingUrl` in `src/data/site.ts` to your scheduling page.
 - **Contact form:** set `PUBLIC_FORM_ENDPOINT` to a form service address (Formspree, Basin, a Supabase function or similar). With no endpoint set, the form shows a short note and opens the visitor's email app addressed to your `email`.
 - **Site address:** set `SITE_URL` (for example `https://www.yourname.com`) so the sitemap, canonical links and social previews use it.
-- **Colors and fonts:** the variables at the top of `src/styles/global.css`. Fonts are Literata and Albert Sans, self-hosted through Fontsource; swap the packages and the `--font-*` variables to change them.
+- **Colours and fonts:** the variables at the top of `src/styles/global.css`. Fonts are Literata and Albert Sans, self-hosted through Fontsource; swap the packages and the `--font-*` variables to change them.
 - **Portrait and social image:** the About portrait is an SVG placeholder in `src/pages/about.astro`; replace it with your photo using Astro's `<Image>`. Replace `public/og.png` (1200 x 630).
 
 Copy `.env.example` to `.env` to set the variables locally. On Cloudzyro, add them in your site's environment settings.

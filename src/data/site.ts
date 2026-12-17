@@ -7,13 +7,13 @@ export const site = {
   person: "Nell Ostrander",
   role: "Operations consultant for mid-size manufacturers",
   description:
-    "Ostrander Advisory helps manufacturers with 50 to 500 people shorten lead times, steady their schedules and grow without adding a shift. Independent, hands-on, based in Ashbury, Indiana.",
+    "Ostrander Advisory helps manufacturers with 50 to 500 people shorten lead times, steady their schedules and grow without adding a shift. Independent, hands-on, based in Ashby-de-la-Zouch, Leicestershire.",
   // Your scheduling page: Cal.com, Calendly, SavvyCal or a mailto link.
   bookingUrl: "https://cal.com/",
   bookingLabel: "Book a call",
   email: "nell@ostranderadvisory.example",
-  phone: "(555) 017-3308",
-  location: "Ashbury, Indiana. Working on site across the Midwest",
+  phone: "0115 496 0308",
+  location: "Ashby-de-la-Zouch, Leicestershire. Working on site across the Midlands and the North",
   social: [{ label: "LinkedIn", url: "https://www.linkedin.com/" }],
 };
 
@@ -21,7 +21,7 @@ export const home = {
   kicker: "Nell Ostrander, operations consultant",
   heroTitle: "Shorter lead times for manufacturers who can't stop the line to fix it",
   heroText:
-    "I work on your floor with the people who run it, find the two or three things that actually hold orders up, and change them while you keep shipping.",
+    "I work on your floor with the people who run it, find the two or three things that actually hold orders up, and change them while orders keep going out.",
   // The memo card next to the headline. The figures are sample data.
   memo: {
     title: "Diagnostic summary",
@@ -32,7 +32,7 @@ export const home = {
     note: "Kitting moved upstream of the test cell in week 6",
     findings: [
       { label: "Quoted lead time", before: "31 days", after: "13 days" },
-      { label: "On-time shipments", before: "64%", after: "93%" },
+      { label: "On-time deliveries", before: "64%", after: "93%" },
       { label: "Overtime hours a week", before: "410", after: "120" },
     ],
     sampleNote: "Sample figures for this template",
@@ -61,20 +61,20 @@ export const services: Service[] = [
     slug: "diagnostic",
     name: "Operations diagnostic",
     length: "2 weeks on site",
-    price: "Fixed fee from $18,500",
+    price: "Fixed fee from £14,500 plus VAT",
     summary:
       "A close look at how an order actually moves through your plant, from quote to dock, with a short written report and a ranked list of what to change first.",
     includes: [
       "Value stream map drawn with your team, on paper, on the floor",
       "Lead time and queue measurements at every step",
-      "Interviews with supervisors, planners and two or three operators",
+      "Interviews with team leaders, planners and two or three operators",
       "A ten-page report and a half-day working session with leadership",
     ],
     goodFor: "Owners who know something is wrong but can't yet say what",
   },
   {
     slug: "lead-time",
-    name: "Lead time program",
+    name: "Lead time programme",
     length: "10 to 14 weeks",
     price: "Fixed fee, quoted after the diagnostic",
     summary:
@@ -82,7 +82,7 @@ export const services: Service[] = [
     includes: [
       "Two days a week on site, the rest remote",
       "One change at a time, each measured before the next",
-      "Training your supervisors to keep the gains",
+      "Training your team leaders to keep the gains",
       "A closing review against the numbers we agreed at the start",
     ],
     goodFor: "Plants with a clear bottleneck and a team ready to change how they work",
@@ -132,7 +132,7 @@ export const approach = [
   },
   {
     title: "Hand it over",
-    text: "Your supervisors run the new routine without me. I check back at 30 and 90 days to see that it held.",
+    text: "Your team leaders run the new routine without me. I check back at 30 and 90 days to see that it held.",
   },
 ];
 
@@ -162,8 +162,8 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Orders waited days for parts to be gathered before the test cell. Moving kitting upstream and setting a simple pull signal freed the whole line.",
     situation: [
-      "A 140-person valve maker was quoting 31 days and missing a third of its ship dates. Sales had stopped promising dates at all, and the plant was running 400 hours of overtime a week to keep up.",
-      "The owners assumed the test cell was the constraint and were pricing a second one at $1.2 million.",
+      "A 140-person valve maker was quoting 31 days and missing a third of its delivery dates. Sales had stopped promising dates at all, and the plant was running 400 hours of overtime a week to keep up.",
+      "The owners assumed the test cell was the constraint and were pricing a second one at £950,000.",
     ],
     work: [
       {
@@ -176,13 +176,13 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "A pull signal, not a schedule",
-        text: "Assembly started an order only when the test cell had an empty rack. A whiteboard and colored magnets replaced a daily spreadsheet that nobody trusted.",
+        text: "Assembly started an order only when the test cell had an empty rack. A whiteboard and coloured magnets replaced a daily spreadsheet that nobody trusted.",
       },
     ],
     results: [
       { figure: "13 days", label: "Quoted lead time, from 31" },
-      { figure: "93%", label: "On-time shipments, from 64%" },
-      { figure: "$1.2M", label: "Second test cell no longer needed" },
+      { figure: "93%", label: "On-time deliveries, from 64%" },
+      { figure: "£950k", label: "Second test cell no longer needed" },
     ],
     quote: {
       text: "We were about to buy a machine we didn't need. Nell spent two weeks with a stopwatch and saved us the purchase.",
@@ -191,15 +191,15 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "cabinet-shop-changeovers",
-    title: "Doubling short-run capacity at a commercial cabinet shop",
-    client: "Commercial millwork and cabinetry",
+    title: "Doubling short-run capacity at a commercial joinery firm",
+    client: "Commercial joinery and fit-out",
     sector: "Wood products",
     duration: "12 weeks",
     year: 2025,
     summary:
       "Changeovers on the edge bander took 45 minutes. Standard carts, presets and a sequence by material brought them under 10.",
     situation: [
-      "A cabinet shop serving hospitals and schools was turning down small orders because every job meant several long changeovers on its edge bander.",
+      "A joinery firm fitting out hospitals and schools was turning down small orders because every job meant several long changeovers on its edge bander.",
     ],
     work: [
       {
@@ -212,7 +212,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Jobs sequenced by material",
-        text: "The schedule grouped jobs by board and tape color each morning, so many changeovers disappeared altogether.",
+        text: "The schedule grouped jobs by board and tape colour each morning, so many changeovers disappeared altogether.",
       },
     ],
     results: [
@@ -224,14 +224,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "plastics-interim",
     title: "Steadying a plastics plant through a leadership change",
-    client: "Injection molding, two plants",
+    client: "Injection moulding, two plants",
     sector: "Plastics",
     duration: "5 months",
     year: 2025,
     summary:
       "After the plant manager left, I ran operations for five months, kept delivery above 95% and helped hire a permanent successor.",
     situation: [
-      "An injection molder lost its plant manager two weeks before its largest customer's annual audit, with no internal successor ready.",
+      "An injection moulder lost its plant manager two weeks before its largest customer's annual audit, with no internal successor ready.",
     ],
     work: [
       {
@@ -258,9 +258,9 @@ export const caseStudies: CaseStudy[] = [
 export const about = {
   title: "Twenty years on manufacturing floors",
   paragraphs: [
-    "I started as a second-shift supervisor at a stamping plant in Ohio, became a plant manager at 31 and spent twelve years running operations for two mid-size manufacturers before going independent in 2019.",
+    "I started as a night-shift team leader at a pressings plant in Telford, became a plant manager at 31 and spent twelve years running operations for two mid-size manufacturers before going independent in 2019.",
     "I work with a small number of clients at a time, usually three, so that I can be on your floor when it matters. I don't bring a team of analysts or a framework with a trademark. I bring a stopwatch, a lot of questions and the habit of writing things down.",
-    "Clients tend to be family-owned or private-equity backed companies between 50 and 500 people, making things that are built to order or in short runs.",
+    "Clients tend to be family-owned or private equity backed companies between 50 and 500 people, making things that are built to order or in short runs.",
   ],
   facts: [
     { label: "Years in manufacturing", value: "20" },
@@ -268,13 +268,13 @@ export const about = {
     { label: "Clients at a time", value: "3" },
   ],
   credentials: [
-    "B.S. Industrial Engineering, Purdue University",
+    "BEng Manufacturing Engineering, Loughborough University",
     "Lean Six Sigma Black Belt",
-    "APICS Certified in Planning and Inventory Management",
+    "Chartered Engineer, Institution of Mechanical Engineers",
   ],
 };
 
 export const contact = {
   title: "Start with a call",
-  text: "Book thirty minutes directly, or send a note and I'll reply within two business days.",
+  text: "Book thirty minutes directly, or send a note and I'll reply within two working days.",
 };
